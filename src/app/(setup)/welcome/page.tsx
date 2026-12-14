@@ -6,7 +6,7 @@ import { verifySession } from "@/lib/auth/session";
 import { isAiConfigured, isAiUsable, loadAiConfig, loadAiSettingsView } from "@/lib/ai/config";
 import { enabledPortals, jobSearchView, loadJobSearchConfig } from "@/lib/job-search/config";
 import { COUNTRIES, countryCodeFor } from "@/lib/job-search/countries";
-import { SOURCE_INFO } from "@/lib/job-search/sources";
+import { portalNames } from "@/lib/job-search/sources";
 import { BUILT_IN_PORTALS } from "@/lib/portals/built-in";
 import { catalogView, readCatalog } from "@/lib/portals/catalog";
 import { loadInstalledPortals } from "@/lib/portals/installed";
@@ -55,6 +55,7 @@ export default async function WelcomePage({ searchParams }: PageProps<"/welcome"
             <p className="mt-3">
               Each step says where to go, what to click and what to copy back here. You can skip any of them and come back later from Settings.
             </p>
+            <p className="mt-3">Only want to keep track of your applications? Skip the AI: adding them, the board and the dashboard work without one.</p>
           </>
         }
       >
@@ -79,7 +80,7 @@ export default async function WelcomePage({ searchParams }: PageProps<"/welcome"
     const choice = choiceOf(view.provider, view.baseUrl);
     const rows = [
       { label: "AI", value: usable ? (choice ? aiChoice(choice).name : providerOption(view.provider).name) : null, href: "/settings?section=ai" },
-      { label: "Job search", value: enabledPortals(jobs).map((id) => SOURCE_INFO[id].name).join(", ") || null, href: "/settings?section=jobs" },
+      { label: "Job search", value: portalNames(enabledPortals(jobs)) || null, href: "/settings?section=jobs" },
       { label: "Scoring", value: SCORER_INFO[scoring.scorer].name, href: "/settings?section=scoring" },
       { label: "Gmail and Calendar", value: connection.status === "connected" ? connection.email : null, href: "/settings?section=google" },
       { label: "Profile", value: name.trim() || null, href: "/profile" },
@@ -125,7 +126,7 @@ export default async function WelcomePage({ searchParams }: PageProps<"/welcome"
         step="ai"
         title="Choose an AI"
         complete={usable}
-        lead="It reads job postings and writes your resumes and cover letters. Pick what matters most to you, and the guide shows you where to go, what to click and what to copy back here."
+        lead="It reads job postings and writes your resumes and cover letters. Pick what matters most to you, and the guide shows you where to go, what to click and what to copy back here. Only want to keep track of applications? Skip this step: that works without one, and you can add one later in Settings."
       >
         <AiStep
           current={{

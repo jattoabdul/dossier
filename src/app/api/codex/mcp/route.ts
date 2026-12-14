@@ -2,7 +2,7 @@ import { createMcpHandler } from "@modelcontextprotocol/server";
 import { verifyCodexToken } from "@/lib/connector/codex";
 import { createDossierServer } from "@/lib/connector/tools";
 import { env } from "@/lib/env";
-const handler = createMcpHandler(() => createDossierServer(env.DOSSIER_PUBLIC_URL ?? "http://127.0.0.1:3401", "codex-chat"));
+const handler = createMcpHandler(() => createDossierServer(env.DOSSIER_PUBLIC_URL ?? "http://127.0.0.1:3401", { writer: "codex-chat" }));
 export async function POST(request: Request) {
   const token = /^Bearer\s+(.+)$/i.exec(request.headers.get("authorization") ?? "")?.[1];
   if (!(await verifyCodexToken(token))) return Response.json({ error: "unauthorized" }, { status: 401 });
