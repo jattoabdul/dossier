@@ -169,7 +169,8 @@ export function guardUnits(units: Unit[], sources: FactSources): Unit[] {
  * written or changed by hand is one, since an edit by hand takes its marks
  * off, so what the user wrote on a resume or a letter backs a later rewrite
  * of it, and isn't marked. A part that is marked backs nothing, so a detail
- * nobody could find doesn't vouch for itself.
+ * nobody could find doesn't vouch for itself. Callers pass it with the
+ * facts, as the candidate's own words, never as posting text.
  */
 export function ownText(units: readonly Unit[]): string {
   return units

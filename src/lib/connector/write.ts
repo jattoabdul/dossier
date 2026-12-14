@@ -296,7 +296,7 @@ export async function reviseWrittenApplication(
       const units = unitsSchema.safeParse(document.units);
       return units.success ? units.data : [];
     });
-    const sources = guardSources(profile, extractedOf(application), [application.postingText, ownText(written)].join("\n"), facts);
+    const sources = guardSources(profile, extractedOf(application), application.postingText, [...facts, ownText(written)]);
     if (resume) resume = checked(resume, sources);
     if (letter) letter = checked(letter, sources);
   }

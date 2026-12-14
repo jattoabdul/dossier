@@ -136,7 +136,7 @@ export const refineChat: Task<RefineInput, Refinement> = async (provider, input,
   const newTone = answer.tone && answer.tone !== tone ? answer.tone : null;
   // The email's recipient counts too: its greeting names them, from the posting or typed in by the user.
   // And what the documents say already (E36-12): a part the user added or changed by hand is its own source.
-  const sources = options.strict ? guardSources(profile, extracted, [posting, emailParts(email).to, ownText([...resume, ...letter, ...email])].join("\n"), facts) : null;
+  const sources = options.strict ? guardSources(profile, extracted, [posting, emailParts(email).to].join("\n"), [...facts, ownText([...resume, ...letter, ...email])]) : null;
   const documents = { [DocumentKind.RESUME]: resume, [DocumentKind.COVER_LETTER]: letter, [DocumentKind.EMAIL]: email };
   // Only units that exist, each once; the text they replace is kept for Undo (APP-8).
   const edits = new Map<string, UnitEdit>();

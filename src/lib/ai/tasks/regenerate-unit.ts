@@ -132,7 +132,7 @@ export const regenerateUnit: Task<RegenerateInput, Unit> = async (provider, inpu
       options.strict && !isFrameUnit(unit.id)
         ? // The email's greeting names its recipient, from the posting or typed in by the user.
           // And what the document says already, the part's own text included: on a part added by hand, that's all its facts (E36-12).
-          guardUnits([updated], guardSources(profile, extracted, [posting, ownText(document), ...(kind === DocumentKind.EMAIL ? [emailParts(document).to] : [])].join("\n"), facts))[0]
+          guardUnits([updated], guardSources(profile, extracted, [posting, ...(kind === DocumentKind.EMAIL ? [emailParts(document).to] : [])].join("\n"), [...facts, ownText(document)]))[0]
         : { ...updated, unverified: undefined },
     promptVersion: writtenWith(REGENERATE_UNIT_VERSION, instructions, options),
   };
